@@ -1,0 +1,35 @@
+.app {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 2rem;
+}
+
+.welcome {
+  max-width: 38rem;
+  text-align: center;
+}
+
+.welcome__eyebrow {
+  margin: 0 0 0.75rem;
+  color: #6758d6;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.welcome h1 {
+  margin: 0;
+  color: #171728;
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.welcome__description {
+  margin: 1rem 0 0;
+  color: #5e6072;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
