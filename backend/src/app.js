@@ -9,7 +9,7 @@ export function BuildServer() {
 
 
     app.register(chatRoutes, {
-        prefix: '/chat'
+        prefix: '/api/chat'
     })
 
     app.get('/', async (request, reply) => {
