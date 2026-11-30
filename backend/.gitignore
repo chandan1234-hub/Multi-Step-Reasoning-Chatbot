@@ -46,6 +46,7 @@ jspm_packages/
 
 # Postman workspace
 postman/
+.postman/
 
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
