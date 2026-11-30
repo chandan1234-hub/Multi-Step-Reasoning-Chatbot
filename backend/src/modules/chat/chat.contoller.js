@@ -4,13 +4,13 @@ import  processChatMessage  from "./chat.service.js";
 
 export async function chatController(request, reply) {
     // validation of the request body using zod schema and parse method which returns an error if the validation fails, otherwise returns the validated data
-    const validation = chatSchemaValidation.parse(request.body);
+    const validation = chatSchemaValidation.safeParse(request.body);
 
     if (!validation.success) {
         return {
             success: false,
             error: {
-                message: validation.error.errors.map((err) => err.message).join(", ")
+                message: validation.error.errors
             }
         };
     }
