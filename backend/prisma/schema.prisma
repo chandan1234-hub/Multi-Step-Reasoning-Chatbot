@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+model conversation {
+  id         Int      @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  messages   Message[]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Message {
+  id             Int      @id @default(autoincrement())
+  conversationId Int
+  content        String
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  conversation   conversation @relation(fields: [conversationId], references: [id])
+ 
+}
