@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+model Conversation {
+  id        Int       @id @default(autoincrement())
+  createdAt DateTime  @default(now()) @map("createdAt")
+  updatedAt DateTime  @updatedAt @map("updatedAt")
+  messages  Message[]
+
+  @@map("Conversation")
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+model Message {
+  id             Int         @id @default(autoincrement())
+  conversationId Int
+  content        String      @db.Text
+  role           MessageRole
+  createdAt      DateTime    @default(now()) @map("createdAt") @db.Timestamptz(3)
+  // here using the @db.Timestamptz(3) attribute to specify that the createdAt field should be stored as a timestamp with time zone in the database, with a precision of 3 decimal places for fractional seconds. which is in milliseconds. This is useful for applications that require precise time tracking, especially in distributed systems where events may occur across different time zones.
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  // there is a field called as onDelete in the relation which is set to Cascade, meaning that if a conversation is deleted, all associated messages will also be deleted.
+  // In Prisma, @map renames a single field/column, while @@map renames an entire model/table in your underlying database without changing their names in your Prisma Client code.
+
+  @@index([conversationId, createdAt, id])
+  // creating an index on the combination of conversationId, createdAt, and id to optimize queries that filter or sort by these fields.
+  @@map("Message")
+}
