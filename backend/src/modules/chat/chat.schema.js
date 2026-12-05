@@ -10,7 +10,14 @@ const chatSchemaValidation = z.object({
         .string()
         .trim()
         .min(2, { message: "Message must be at least 2 characters long" })
-        .max(500, { message: "Message must be at most 500 characters long" })
+        .max(500, { message: "Message must be at most 500 characters long" }),
+
+    // Optional when creating a conversation; supplied when continuing one.
+    conversationId: z
+        .number()
+        .int()
+        .positive()
+        .optional(),
 })
 
 export { chatSchemaValidation };
