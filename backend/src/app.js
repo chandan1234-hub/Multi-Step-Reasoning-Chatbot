@@ -1,5 +1,6 @@
 import fastify from "fastify";
 import { chatRoutes } from "./modules/chat/chat.routes.js";
+import { connectDB, disconnectDB } from "./config/db.config.js";
 
 export function BuildServer() {
 
@@ -7,6 +8,13 @@ export function BuildServer() {
         logger: true
     });
 
+    app.addHook("onReady", async () => {
+        await connectDB();
+    });
+
+    app.addHook("onClose", async () => {
+        await disconnectDB();
+    });
 
     app.register(chatRoutes, {
         prefix: '/api/chat'
@@ -18,7 +26,11 @@ export function BuildServer() {
 
     // Health check endpoint for monitoring service status
     app.get('/health', async (_, __) => {
-        return { status: 'healthy' }
+        return {
+            status: 'healthy',
+            message: 'Service is running smoothly',
+            success: true
+        }
     })
 
     app.setErrorHandler((error, request, reply) => {
