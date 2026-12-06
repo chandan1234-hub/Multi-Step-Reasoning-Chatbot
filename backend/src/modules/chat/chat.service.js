@@ -9,9 +9,9 @@ export default async function processChatMessage(message) {
     }
 }
 
-import { prisma } from "../../config/db.config.js";
+import  {prisma } from "../../config/prisma.config.js";
 
-export default async function saveUserMessage({ conversationId }) {
+export async function saveUserMessage({ conversationId, message }) {
     return prisma.$transaction(async (prisma) => {
         let conversation;
 
