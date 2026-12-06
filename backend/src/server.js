@@ -1,9 +1,9 @@
+import dotenv from 'dotenv';
+import { BuildServer } from './app.js';
+
 dotenv.config({
     path: './.env'
 });
-
-import dotenv from 'dotenv';
-import { BuildServer } from './app.js';
 
 const server = BuildServer();
 
