@@ -36,7 +36,7 @@ export async function saveUserMessage({ conversationId, message }) {
             data: {
                 conversationId: conversation.id,
                 content: message,
-                role: 'user'
+                role: 'USER'
             }
         })
         return {
