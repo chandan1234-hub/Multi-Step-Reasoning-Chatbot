@@ -8,3 +8,39 @@ export default async function processChatMessage(message) {
         message: answer,
     }
 }
+
+import { prisma } from "../../config/db.config.js";
+
+export default async function saveUserMessage({ conversationId }) {
+    return prisma.$transaction(async (prisma) => {
+        let conversation;
+
+        if (conversationId !== undefined) {
+            conversation = await prisma.conversation.findUnique({
+                where: { id: conversationId },
+                select: { id: true }
+            });
+            if (!conversation) {
+                const error = new Error(`Conversation with id  not found`);
+                error.statusCode = 404;
+                throw error;
+            }
+        } else {
+            conversation = await prisma.conversation.create({
+                data: {},
+                select: { id: true }
+            });
+        }
+
+        await prisma.message.create({
+            data: {
+                conversationId: conversation.id,
+                content: message,
+                role: 'user'
+            }
+        })
+        return {
+            conversationId: conversation.id,
+        }
+    })
+}
