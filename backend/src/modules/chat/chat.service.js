@@ -1,7 +1,7 @@
 import { directAnswerService } from "../../ai/agents/directAnswer.service.js";
 
 // call the direct answer service to generate a direct answer for the provided message and return the answer
-export default async function processChatMessage(message) {
+export async function processChatMessage(message) {
     const answer = await directAnswerService(message);
 
     return {
@@ -9,9 +9,9 @@ export default async function processChatMessage(message) {
     }
 }
 
-import  {prisma } from "../../config/prisma.config.js";
+import { prisma } from "../../config/prisma.config.js";
 
-export async function saveUserMessage({ conversationId, message }) {
+export async function saveConversation({ conversationId, userMessage, assistantMessage }) {
     return prisma.$transaction(async (prisma) => {
         let conversation;
 
@@ -21,7 +21,7 @@ export async function saveUserMessage({ conversationId, message }) {
                 select: { id: true }
             });
             if (!conversation) {
-                const error = new Error(`Conversation with id  not found`);
+                const error = new Error(`Conversation with id ${conversationId} not found`);
                 error.statusCode = 404;
                 throw error;
             }
@@ -32,11 +32,19 @@ export async function saveUserMessage({ conversationId, message }) {
             });
         }
 
+        // If either insert fails, Prisma rolls back the transaction.
         await prisma.message.create({
             data: {
                 conversationId: conversation.id,
-                content: message,
+                content: userMessage,
                 role: 'USER'
+            }
+        })
+        await prisma.message.create({
+            data: {
+                conversationId: conversation.id,
+                content: assistantMessage,
+                role: 'ASSISTANT'
             }
         })
         return {
@@ -44,3 +52,4 @@ export async function saveUserMessage({ conversationId, message }) {
         }
     })
 }
+

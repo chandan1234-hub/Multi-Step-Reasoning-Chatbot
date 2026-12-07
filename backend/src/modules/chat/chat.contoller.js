@@ -1,5 +1,8 @@
 import { chatSchemaValidation } from "./chat.schema.js";
-import  processChatMessage  from "./chat.service.js";
+import {
+    processChatMessage,
+    saveConversation
+} from "./chat.service.js";
 
 
 export async function chatController(request, reply) {
@@ -14,12 +17,19 @@ export async function chatController(request, reply) {
             }
         };
     }
-    const { message } = validation.data;
+    // extract the message from the validated data
+    const { message, conversationId } = validation.data;
 
+    // generate the ai response
     const answer = await processChatMessage(message);
 
+    // save the user and assistant messages to the database
+    const converstation = await saveConversation({ conversationId, message });
+
+    // return the response 
     return reply.status(200).send({
         success: true,
+        conversationId: conversation.conversationId,
         message: answer.message
     }
     )
