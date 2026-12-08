@@ -23,6 +23,11 @@ export type Conversation = $Result.DefaultSelection<Prisma.$ConversationPayload>
  * 
  */
 export type Message = $Result.DefaultSelection<Prisma.$MessagePayload>
+/**
+ * Model ChatRequest
+ * 
+ */
+export type ChatRequest = $Result.DefaultSelection<Prisma.$ChatRequestPayload>
 
 /**
  * Enums
@@ -35,11 +40,24 @@ export namespace $Enums {
 
 export type MessageRole = (typeof MessageRole)[keyof typeof MessageRole]
 
+
+export const ChatRequestStatus: {
+  PROCESSING: 'PROCESSING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED'
+};
+
+export type ChatRequestStatus = (typeof ChatRequestStatus)[keyof typeof ChatRequestStatus]
+
 }
 
 export type MessageRole = $Enums.MessageRole
 
 export const MessageRole: typeof $Enums.MessageRole
+
+export type ChatRequestStatus = $Enums.ChatRequestStatus
+
+export const ChatRequestStatus: typeof $Enums.ChatRequestStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -181,6 +199,16 @@ export class PrismaClient<
     * ```
     */
   get message(): Prisma.MessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.chatRequest`: Exposes CRUD operations for the **ChatRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChatRequests
+    * const chatRequests = await prisma.chatRequest.findMany()
+    * ```
+    */
+  get chatRequest(): Prisma.ChatRequestDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -629,7 +657,8 @@ export namespace Prisma {
 
   export const ModelName: {
     Conversation: 'Conversation',
-    Message: 'Message'
+    Message: 'Message',
+    ChatRequest: 'ChatRequest'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -645,7 +674,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "conversation" | "message"
+      modelProps: "conversation" | "message" | "chatRequest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -797,6 +826,80 @@ export namespace Prisma {
           }
         }
       }
+      ChatRequest: {
+        payload: Prisma.$ChatRequestPayload<ExtArgs>
+        fields: Prisma.ChatRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChatRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChatRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.ChatRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChatRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>
+          }
+          findMany: {
+            args: Prisma.ChatRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>[]
+          }
+          create: {
+            args: Prisma.ChatRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>
+          }
+          createMany: {
+            args: Prisma.ChatRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChatRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.ChatRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>
+          }
+          update: {
+            args: Prisma.ChatRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChatRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChatRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChatRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChatRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.ChatRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChatRequest>
+          }
+          groupBy: {
+            args: Prisma.ChatRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChatRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChatRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<ChatRequestCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -922,6 +1025,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     conversation?: ConversationOmit
     message?: MessageOmit
+    chatRequest?: ChatRequestOmit
   }
 
   /* Types for Logging */
@@ -1003,10 +1107,12 @@ export namespace Prisma {
 
   export type ConversationCountOutputType = {
     messages: number
+    chatRequests: number
   }
 
   export type ConversationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | ConversationCountOutputTypeCountMessagesArgs
+    chatRequests?: boolean | ConversationCountOutputTypeCountChatRequestsArgs
   }
 
   // Custom InputTypes
@@ -1025,6 +1131,13 @@ export namespace Prisma {
    */
   export type ConversationCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MessageWhereInput
+  }
+
+  /**
+   * ConversationCountOutputType without action
+   */
+  export type ConversationCountOutputTypeCountChatRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChatRequestWhereInput
   }
 
 
@@ -1215,6 +1328,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     messages?: boolean | Conversation$messagesArgs<ExtArgs>
+    chatRequests?: boolean | Conversation$chatRequestsArgs<ExtArgs>
     _count?: boolean | ConversationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["conversation"]>
 
@@ -1239,6 +1353,7 @@ export namespace Prisma {
   export type ConversationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
   export type ConversationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | Conversation$messagesArgs<ExtArgs>
+    chatRequests?: boolean | Conversation$chatRequestsArgs<ExtArgs>
     _count?: boolean | ConversationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ConversationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1248,6 +1363,7 @@ export namespace Prisma {
     name: "Conversation"
     objects: {
       messages: Prisma.$MessagePayload<ExtArgs>[]
+      chatRequests: Prisma.$ChatRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -1648,6 +1764,7 @@ export namespace Prisma {
   export interface Prisma__ConversationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     messages<T extends Conversation$messagesArgs<ExtArgs> = {}>(args?: Subset<T, Conversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chatRequests<T extends Conversation$chatRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Conversation$chatRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2094,6 +2211,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation.chatRequests
+   */
+  export type Conversation$chatRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    where?: ChatRequestWhereInput
+    orderBy?: ChatRequestOrderByWithRelationInput | ChatRequestOrderByWithRelationInput[]
+    cursor?: ChatRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChatRequestScalarFieldEnum | ChatRequestScalarFieldEnum[]
   }
 
   /**
@@ -3217,6 +3358,1165 @@ export namespace Prisma {
 
 
   /**
+   * Model ChatRequest
+   */
+
+  export type AggregateChatRequest = {
+    _count: ChatRequestCountAggregateOutputType | null
+    _avg: ChatRequestAvgAggregateOutputType | null
+    _sum: ChatRequestSumAggregateOutputType | null
+    _min: ChatRequestMinAggregateOutputType | null
+    _max: ChatRequestMaxAggregateOutputType | null
+  }
+
+  export type ChatRequestAvgAggregateOutputType = {
+    id: number | null
+    conversationId: number | null
+  }
+
+  export type ChatRequestSumAggregateOutputType = {
+    id: number | null
+    conversationId: number | null
+  }
+
+  export type ChatRequestMinAggregateOutputType = {
+    id: number | null
+    idempotencyKey: string | null
+    message: string | null
+    response: string | null
+    status: $Enums.ChatRequestStatus | null
+    conversationId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChatRequestMaxAggregateOutputType = {
+    id: number | null
+    idempotencyKey: string | null
+    message: string | null
+    response: string | null
+    status: $Enums.ChatRequestStatus | null
+    conversationId: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChatRequestCountAggregateOutputType = {
+    id: number
+    idempotencyKey: number
+    message: number
+    response: number
+    status: number
+    conversationId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChatRequestAvgAggregateInputType = {
+    id?: true
+    conversationId?: true
+  }
+
+  export type ChatRequestSumAggregateInputType = {
+    id?: true
+    conversationId?: true
+  }
+
+  export type ChatRequestMinAggregateInputType = {
+    id?: true
+    idempotencyKey?: true
+    message?: true
+    response?: true
+    status?: true
+    conversationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChatRequestMaxAggregateInputType = {
+    id?: true
+    idempotencyKey?: true
+    message?: true
+    response?: true
+    status?: true
+    conversationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChatRequestCountAggregateInputType = {
+    id?: true
+    idempotencyKey?: true
+    message?: true
+    response?: true
+    status?: true
+    conversationId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChatRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChatRequest to aggregate.
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatRequests to fetch.
+     */
+    orderBy?: ChatRequestOrderByWithRelationInput | ChatRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChatRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChatRequests
+    **/
+    _count?: true | ChatRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ChatRequestAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ChatRequestSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChatRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChatRequestMaxAggregateInputType
+  }
+
+  export type GetChatRequestAggregateType<T extends ChatRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateChatRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChatRequest[P]>
+      : GetScalarType<T[P], AggregateChatRequest[P]>
+  }
+
+
+
+
+  export type ChatRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChatRequestWhereInput
+    orderBy?: ChatRequestOrderByWithAggregationInput | ChatRequestOrderByWithAggregationInput[]
+    by: ChatRequestScalarFieldEnum[] | ChatRequestScalarFieldEnum
+    having?: ChatRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChatRequestCountAggregateInputType | true
+    _avg?: ChatRequestAvgAggregateInputType
+    _sum?: ChatRequestSumAggregateInputType
+    _min?: ChatRequestMinAggregateInputType
+    _max?: ChatRequestMaxAggregateInputType
+  }
+
+  export type ChatRequestGroupByOutputType = {
+    id: number
+    idempotencyKey: string
+    message: string
+    response: string | null
+    status: $Enums.ChatRequestStatus
+    conversationId: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ChatRequestCountAggregateOutputType | null
+    _avg: ChatRequestAvgAggregateOutputType | null
+    _sum: ChatRequestSumAggregateOutputType | null
+    _min: ChatRequestMinAggregateOutputType | null
+    _max: ChatRequestMaxAggregateOutputType | null
+  }
+
+  type GetChatRequestGroupByPayload<T extends ChatRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChatRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChatRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChatRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], ChatRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChatRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idempotencyKey?: boolean
+    message?: boolean
+    response?: boolean
+    status?: boolean
+    conversationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
+  }, ExtArgs["result"]["chatRequest"]>
+
+  export type ChatRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idempotencyKey?: boolean
+    message?: boolean
+    response?: boolean
+    status?: boolean
+    conversationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
+  }, ExtArgs["result"]["chatRequest"]>
+
+  export type ChatRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    idempotencyKey?: boolean
+    message?: boolean
+    response?: boolean
+    status?: boolean
+    conversationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
+  }, ExtArgs["result"]["chatRequest"]>
+
+  export type ChatRequestSelectScalar = {
+    id?: boolean
+    idempotencyKey?: boolean
+    message?: boolean
+    response?: boolean
+    status?: boolean
+    conversationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChatRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idempotencyKey" | "message" | "response" | "status" | "conversationId" | "createdAt" | "updatedAt", ExtArgs["result"]["chatRequest"]>
+  export type ChatRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
+  }
+  export type ChatRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
+  }
+  export type ChatRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
+  }
+
+  export type $ChatRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChatRequest"
+    objects: {
+      conversation: Prisma.$ConversationPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      idempotencyKey: string
+      message: string
+      response: string | null
+      status: $Enums.ChatRequestStatus
+      conversationId: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chatRequest"]>
+    composites: {}
+  }
+
+  type ChatRequestGetPayload<S extends boolean | null | undefined | ChatRequestDefaultArgs> = $Result.GetResult<Prisma.$ChatRequestPayload, S>
+
+  type ChatRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChatRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChatRequestCountAggregateInputType | true
+    }
+
+  export interface ChatRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChatRequest'], meta: { name: 'ChatRequest' } }
+    /**
+     * Find zero or one ChatRequest that matches the filter.
+     * @param {ChatRequestFindUniqueArgs} args - Arguments to find a ChatRequest
+     * @example
+     * // Get one ChatRequest
+     * const chatRequest = await prisma.chatRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChatRequestFindUniqueArgs>(args: SelectSubset<T, ChatRequestFindUniqueArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChatRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChatRequestFindUniqueOrThrowArgs} args - Arguments to find a ChatRequest
+     * @example
+     * // Get one ChatRequest
+     * const chatRequest = await prisma.chatRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChatRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, ChatRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChatRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestFindFirstArgs} args - Arguments to find a ChatRequest
+     * @example
+     * // Get one ChatRequest
+     * const chatRequest = await prisma.chatRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChatRequestFindFirstArgs>(args?: SelectSubset<T, ChatRequestFindFirstArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChatRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestFindFirstOrThrowArgs} args - Arguments to find a ChatRequest
+     * @example
+     * // Get one ChatRequest
+     * const chatRequest = await prisma.chatRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChatRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, ChatRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChatRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChatRequests
+     * const chatRequests = await prisma.chatRequest.findMany()
+     * 
+     * // Get first 10 ChatRequests
+     * const chatRequests = await prisma.chatRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chatRequestWithIdOnly = await prisma.chatRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChatRequestFindManyArgs>(args?: SelectSubset<T, ChatRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChatRequest.
+     * @param {ChatRequestCreateArgs} args - Arguments to create a ChatRequest.
+     * @example
+     * // Create one ChatRequest
+     * const ChatRequest = await prisma.chatRequest.create({
+     *   data: {
+     *     // ... data to create a ChatRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChatRequestCreateArgs>(args: SelectSubset<T, ChatRequestCreateArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChatRequests.
+     * @param {ChatRequestCreateManyArgs} args - Arguments to create many ChatRequests.
+     * @example
+     * // Create many ChatRequests
+     * const chatRequest = await prisma.chatRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChatRequestCreateManyArgs>(args?: SelectSubset<T, ChatRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChatRequests and returns the data saved in the database.
+     * @param {ChatRequestCreateManyAndReturnArgs} args - Arguments to create many ChatRequests.
+     * @example
+     * // Create many ChatRequests
+     * const chatRequest = await prisma.chatRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChatRequests and only return the `id`
+     * const chatRequestWithIdOnly = await prisma.chatRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChatRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, ChatRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChatRequest.
+     * @param {ChatRequestDeleteArgs} args - Arguments to delete one ChatRequest.
+     * @example
+     * // Delete one ChatRequest
+     * const ChatRequest = await prisma.chatRequest.delete({
+     *   where: {
+     *     // ... filter to delete one ChatRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChatRequestDeleteArgs>(args: SelectSubset<T, ChatRequestDeleteArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChatRequest.
+     * @param {ChatRequestUpdateArgs} args - Arguments to update one ChatRequest.
+     * @example
+     * // Update one ChatRequest
+     * const chatRequest = await prisma.chatRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChatRequestUpdateArgs>(args: SelectSubset<T, ChatRequestUpdateArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChatRequests.
+     * @param {ChatRequestDeleteManyArgs} args - Arguments to filter ChatRequests to delete.
+     * @example
+     * // Delete a few ChatRequests
+     * const { count } = await prisma.chatRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChatRequestDeleteManyArgs>(args?: SelectSubset<T, ChatRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChatRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChatRequests
+     * const chatRequest = await prisma.chatRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChatRequestUpdateManyArgs>(args: SelectSubset<T, ChatRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChatRequests and returns the data updated in the database.
+     * @param {ChatRequestUpdateManyAndReturnArgs} args - Arguments to update many ChatRequests.
+     * @example
+     * // Update many ChatRequests
+     * const chatRequest = await prisma.chatRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChatRequests and only return the `id`
+     * const chatRequestWithIdOnly = await prisma.chatRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChatRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, ChatRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChatRequest.
+     * @param {ChatRequestUpsertArgs} args - Arguments to update or create a ChatRequest.
+     * @example
+     * // Update or create a ChatRequest
+     * const chatRequest = await prisma.chatRequest.upsert({
+     *   create: {
+     *     // ... data to create a ChatRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChatRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChatRequestUpsertArgs>(args: SelectSubset<T, ChatRequestUpsertArgs<ExtArgs>>): Prisma__ChatRequestClient<$Result.GetResult<Prisma.$ChatRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChatRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestCountArgs} args - Arguments to filter ChatRequests to count.
+     * @example
+     * // Count the number of ChatRequests
+     * const count = await prisma.chatRequest.count({
+     *   where: {
+     *     // ... the filter for the ChatRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChatRequestCountArgs>(
+      args?: Subset<T, ChatRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChatRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChatRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChatRequestAggregateArgs>(args: Subset<T, ChatRequestAggregateArgs>): Prisma.PrismaPromise<GetChatRequestAggregateType<T>>
+
+    /**
+     * Group by ChatRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChatRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChatRequestGroupByArgs['orderBy'] }
+        : { orderBy?: ChatRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChatRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChatRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChatRequest model
+   */
+  readonly fields: ChatRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChatRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChatRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    conversation<T extends ChatRequest$conversationArgs<ExtArgs> = {}>(args?: Subset<T, ChatRequest$conversationArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChatRequest model
+   */
+  interface ChatRequestFieldRefs {
+    readonly id: FieldRef<"ChatRequest", 'Int'>
+    readonly idempotencyKey: FieldRef<"ChatRequest", 'String'>
+    readonly message: FieldRef<"ChatRequest", 'String'>
+    readonly response: FieldRef<"ChatRequest", 'String'>
+    readonly status: FieldRef<"ChatRequest", 'ChatRequestStatus'>
+    readonly conversationId: FieldRef<"ChatRequest", 'Int'>
+    readonly createdAt: FieldRef<"ChatRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChatRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChatRequest findUnique
+   */
+  export type ChatRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ChatRequest to fetch.
+     */
+    where: ChatRequestWhereUniqueInput
+  }
+
+  /**
+   * ChatRequest findUniqueOrThrow
+   */
+  export type ChatRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ChatRequest to fetch.
+     */
+    where: ChatRequestWhereUniqueInput
+  }
+
+  /**
+   * ChatRequest findFirst
+   */
+  export type ChatRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ChatRequest to fetch.
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatRequests to fetch.
+     */
+    orderBy?: ChatRequestOrderByWithRelationInput | ChatRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChatRequests.
+     */
+    cursor?: ChatRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChatRequests.
+     */
+    distinct?: ChatRequestScalarFieldEnum | ChatRequestScalarFieldEnum[]
+  }
+
+  /**
+   * ChatRequest findFirstOrThrow
+   */
+  export type ChatRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ChatRequest to fetch.
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatRequests to fetch.
+     */
+    orderBy?: ChatRequestOrderByWithRelationInput | ChatRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChatRequests.
+     */
+    cursor?: ChatRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChatRequests.
+     */
+    distinct?: ChatRequestScalarFieldEnum | ChatRequestScalarFieldEnum[]
+  }
+
+  /**
+   * ChatRequest findMany
+   */
+  export type ChatRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which ChatRequests to fetch.
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatRequests to fetch.
+     */
+    orderBy?: ChatRequestOrderByWithRelationInput | ChatRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChatRequests.
+     */
+    cursor?: ChatRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChatRequests.
+     */
+    distinct?: ChatRequestScalarFieldEnum | ChatRequestScalarFieldEnum[]
+  }
+
+  /**
+   * ChatRequest create
+   */
+  export type ChatRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChatRequest.
+     */
+    data: XOR<ChatRequestCreateInput, ChatRequestUncheckedCreateInput>
+  }
+
+  /**
+   * ChatRequest createMany
+   */
+  export type ChatRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChatRequests.
+     */
+    data: ChatRequestCreateManyInput | ChatRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChatRequest createManyAndReturn
+   */
+  export type ChatRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChatRequests.
+     */
+    data: ChatRequestCreateManyInput | ChatRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChatRequest update
+   */
+  export type ChatRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChatRequest.
+     */
+    data: XOR<ChatRequestUpdateInput, ChatRequestUncheckedUpdateInput>
+    /**
+     * Choose, which ChatRequest to update.
+     */
+    where: ChatRequestWhereUniqueInput
+  }
+
+  /**
+   * ChatRequest updateMany
+   */
+  export type ChatRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChatRequests.
+     */
+    data: XOR<ChatRequestUpdateManyMutationInput, ChatRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which ChatRequests to update
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * Limit how many ChatRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChatRequest updateManyAndReturn
+   */
+  export type ChatRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update ChatRequests.
+     */
+    data: XOR<ChatRequestUpdateManyMutationInput, ChatRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which ChatRequests to update
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * Limit how many ChatRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChatRequest upsert
+   */
+  export type ChatRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChatRequest to update in case it exists.
+     */
+    where: ChatRequestWhereUniqueInput
+    /**
+     * In case the ChatRequest found by the `where` argument doesn't exist, create a new ChatRequest with this data.
+     */
+    create: XOR<ChatRequestCreateInput, ChatRequestUncheckedCreateInput>
+    /**
+     * In case the ChatRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChatRequestUpdateInput, ChatRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * ChatRequest delete
+   */
+  export type ChatRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+    /**
+     * Filter which ChatRequest to delete.
+     */
+    where: ChatRequestWhereUniqueInput
+  }
+
+  /**
+   * ChatRequest deleteMany
+   */
+  export type ChatRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChatRequests to delete
+     */
+    where?: ChatRequestWhereInput
+    /**
+     * Limit how many ChatRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChatRequest.conversation
+   */
+  export type ChatRequest$conversationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    where?: ConversationWhereInput
+  }
+
+  /**
+   * ChatRequest without action
+   */
+  export type ChatRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatRequest
+     */
+    select?: ChatRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChatRequest
+     */
+    omit?: ChatRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChatRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -3250,6 +4550,20 @@ export namespace Prisma {
   export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
+  export const ChatRequestScalarFieldEnum: {
+    id: 'id',
+    idempotencyKey: 'idempotencyKey',
+    message: 'message',
+    response: 'response',
+    status: 'status',
+    conversationId: 'conversationId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChatRequestScalarFieldEnum = (typeof ChatRequestScalarFieldEnum)[keyof typeof ChatRequestScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -3264,6 +4578,14 @@ export namespace Prisma {
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -3328,6 +4650,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ChatRequestStatus'
+   */
+  export type EnumChatRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChatRequestStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ChatRequestStatus[]'
+   */
+  export type ListEnumChatRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ChatRequestStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3352,6 +4688,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Conversation"> | Date | string
     updatedAt?: DateTimeFilter<"Conversation"> | Date | string
     messages?: MessageListRelationFilter
+    chatRequests?: ChatRequestListRelationFilter
   }
 
   export type ConversationOrderByWithRelationInput = {
@@ -3359,6 +4696,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     messages?: MessageOrderByRelationAggregateInput
+    chatRequests?: ChatRequestOrderByRelationAggregateInput
   }
 
   export type ConversationWhereUniqueInput = Prisma.AtLeast<{
@@ -3369,6 +4707,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Conversation"> | Date | string
     updatedAt?: DateTimeFilter<"Conversation"> | Date | string
     messages?: MessageListRelationFilter
+    chatRequests?: ChatRequestListRelationFilter
   }, "id">
 
   export type ConversationOrderByWithAggregationInput = {
@@ -3448,10 +4787,83 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Message"> | Date | string
   }
 
+  export type ChatRequestWhereInput = {
+    AND?: ChatRequestWhereInput | ChatRequestWhereInput[]
+    OR?: ChatRequestWhereInput[]
+    NOT?: ChatRequestWhereInput | ChatRequestWhereInput[]
+    id?: IntFilter<"ChatRequest"> | number
+    idempotencyKey?: StringFilter<"ChatRequest"> | string
+    message?: StringFilter<"ChatRequest"> | string
+    response?: StringNullableFilter<"ChatRequest"> | string | null
+    status?: EnumChatRequestStatusFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    conversationId?: IntNullableFilter<"ChatRequest"> | number | null
+    createdAt?: DateTimeFilter<"ChatRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"ChatRequest"> | Date | string
+    conversation?: XOR<ConversationNullableScalarRelationFilter, ConversationWhereInput> | null
+  }
+
+  export type ChatRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    message?: SortOrder
+    response?: SortOrderInput | SortOrder
+    status?: SortOrder
+    conversationId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    conversation?: ConversationOrderByWithRelationInput
+  }
+
+  export type ChatRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    idempotencyKey?: string
+    AND?: ChatRequestWhereInput | ChatRequestWhereInput[]
+    OR?: ChatRequestWhereInput[]
+    NOT?: ChatRequestWhereInput | ChatRequestWhereInput[]
+    message?: StringFilter<"ChatRequest"> | string
+    response?: StringNullableFilter<"ChatRequest"> | string | null
+    status?: EnumChatRequestStatusFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    conversationId?: IntNullableFilter<"ChatRequest"> | number | null
+    createdAt?: DateTimeFilter<"ChatRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"ChatRequest"> | Date | string
+    conversation?: XOR<ConversationNullableScalarRelationFilter, ConversationWhereInput> | null
+  }, "id" | "idempotencyKey">
+
+  export type ChatRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    message?: SortOrder
+    response?: SortOrderInput | SortOrder
+    status?: SortOrder
+    conversationId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChatRequestCountOrderByAggregateInput
+    _avg?: ChatRequestAvgOrderByAggregateInput
+    _max?: ChatRequestMaxOrderByAggregateInput
+    _min?: ChatRequestMinOrderByAggregateInput
+    _sum?: ChatRequestSumOrderByAggregateInput
+  }
+
+  export type ChatRequestScalarWhereWithAggregatesInput = {
+    AND?: ChatRequestScalarWhereWithAggregatesInput | ChatRequestScalarWhereWithAggregatesInput[]
+    OR?: ChatRequestScalarWhereWithAggregatesInput[]
+    NOT?: ChatRequestScalarWhereWithAggregatesInput | ChatRequestScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ChatRequest"> | number
+    idempotencyKey?: StringWithAggregatesFilter<"ChatRequest"> | string
+    message?: StringWithAggregatesFilter<"ChatRequest"> | string
+    response?: StringNullableWithAggregatesFilter<"ChatRequest"> | string | null
+    status?: EnumChatRequestStatusWithAggregatesFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    conversationId?: IntNullableWithAggregatesFilter<"ChatRequest"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"ChatRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChatRequest"> | Date | string
+  }
+
   export type ConversationCreateInput = {
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: MessageCreateNestedManyWithoutConversationInput
+    chatRequests?: ChatRequestCreateNestedManyWithoutConversationInput
   }
 
   export type ConversationUncheckedCreateInput = {
@@ -3459,12 +4871,14 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     messages?: MessageUncheckedCreateNestedManyWithoutConversationInput
+    chatRequests?: ChatRequestUncheckedCreateNestedManyWithoutConversationInput
   }
 
   export type ConversationUpdateInput = {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: MessageUpdateManyWithoutConversationNestedInput
+    chatRequests?: ChatRequestUpdateManyWithoutConversationNestedInput
   }
 
   export type ConversationUncheckedUpdateInput = {
@@ -3472,6 +4886,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     messages?: MessageUncheckedUpdateManyWithoutConversationNestedInput
+    chatRequests?: ChatRequestUncheckedUpdateManyWithoutConversationNestedInput
   }
 
   export type ConversationCreateManyInput = {
@@ -3543,6 +4958,79 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ChatRequestCreateInput = {
+    idempotencyKey: string
+    message: string
+    response?: string | null
+    status?: $Enums.ChatRequestStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    conversation?: ConversationCreateNestedOneWithoutChatRequestsInput
+  }
+
+  export type ChatRequestUncheckedCreateInput = {
+    id?: number
+    idempotencyKey: string
+    message: string
+    response?: string | null
+    status?: $Enums.ChatRequestStatus
+    conversationId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChatRequestUpdateInput = {
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    conversation?: ConversationUpdateOneWithoutChatRequestsNestedInput
+  }
+
+  export type ChatRequestUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    conversationId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatRequestCreateManyInput = {
+    id?: number
+    idempotencyKey: string
+    message: string
+    response?: string | null
+    status?: $Enums.ChatRequestStatus
+    conversationId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChatRequestUpdateManyMutationInput = {
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatRequestUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    conversationId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -3571,7 +5059,17 @@ export namespace Prisma {
     none?: MessageWhereInput
   }
 
+  export type ChatRequestListRelationFilter = {
+    every?: ChatRequestWhereInput
+    some?: ChatRequestWhereInput
+    none?: ChatRequestWhereInput
+  }
+
   export type MessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChatRequestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -3720,6 +5218,136 @@ export namespace Prisma {
     _max?: NestedEnumMessageRoleFilter<$PrismaModel>
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type EnumChatRequestStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatRequestStatus | EnumChatRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatRequestStatusFilter<$PrismaModel> | $Enums.ChatRequestStatus
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type ConversationNullableScalarRelationFilter = {
+    is?: ConversationWhereInput | null
+    isNot?: ConversationWhereInput | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type ChatRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    message?: SortOrder
+    response?: SortOrder
+    status?: SortOrder
+    conversationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChatRequestAvgOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+  }
+
+  export type ChatRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    message?: SortOrder
+    response?: SortOrder
+    status?: SortOrder
+    conversationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChatRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    idempotencyKey?: SortOrder
+    message?: SortOrder
+    response?: SortOrder
+    status?: SortOrder
+    conversationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChatRequestSumOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type EnumChatRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatRequestStatus | EnumChatRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.ChatRequestStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumChatRequestStatusFilter<$PrismaModel>
+    _max?: NestedEnumChatRequestStatusFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type MessageCreateNestedManyWithoutConversationInput = {
     create?: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput> | MessageCreateWithoutConversationInput[] | MessageUncheckedCreateWithoutConversationInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutConversationInput | MessageCreateOrConnectWithoutConversationInput[]
@@ -3727,11 +5355,25 @@ export namespace Prisma {
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
+  export type ChatRequestCreateNestedManyWithoutConversationInput = {
+    create?: XOR<ChatRequestCreateWithoutConversationInput, ChatRequestUncheckedCreateWithoutConversationInput> | ChatRequestCreateWithoutConversationInput[] | ChatRequestUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ChatRequestCreateOrConnectWithoutConversationInput | ChatRequestCreateOrConnectWithoutConversationInput[]
+    createMany?: ChatRequestCreateManyConversationInputEnvelope
+    connect?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+  }
+
   export type MessageUncheckedCreateNestedManyWithoutConversationInput = {
     create?: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput> | MessageCreateWithoutConversationInput[] | MessageUncheckedCreateWithoutConversationInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutConversationInput | MessageCreateOrConnectWithoutConversationInput[]
     createMany?: MessageCreateManyConversationInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+  }
+
+  export type ChatRequestUncheckedCreateNestedManyWithoutConversationInput = {
+    create?: XOR<ChatRequestCreateWithoutConversationInput, ChatRequestUncheckedCreateWithoutConversationInput> | ChatRequestCreateWithoutConversationInput[] | ChatRequestUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ChatRequestCreateOrConnectWithoutConversationInput | ChatRequestCreateOrConnectWithoutConversationInput[]
+    createMany?: ChatRequestCreateManyConversationInputEnvelope
+    connect?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
   }
 
   export type DateTimeFieldUpdateOperationsInput = {
@@ -3750,6 +5392,20 @@ export namespace Prisma {
     update?: MessageUpdateWithWhereUniqueWithoutConversationInput | MessageUpdateWithWhereUniqueWithoutConversationInput[]
     updateMany?: MessageUpdateManyWithWhereWithoutConversationInput | MessageUpdateManyWithWhereWithoutConversationInput[]
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
+  }
+
+  export type ChatRequestUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<ChatRequestCreateWithoutConversationInput, ChatRequestUncheckedCreateWithoutConversationInput> | ChatRequestCreateWithoutConversationInput[] | ChatRequestUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ChatRequestCreateOrConnectWithoutConversationInput | ChatRequestCreateOrConnectWithoutConversationInput[]
+    upsert?: ChatRequestUpsertWithWhereUniqueWithoutConversationInput | ChatRequestUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: ChatRequestCreateManyConversationInputEnvelope
+    set?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    disconnect?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    delete?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    connect?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    update?: ChatRequestUpdateWithWhereUniqueWithoutConversationInput | ChatRequestUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: ChatRequestUpdateManyWithWhereWithoutConversationInput | ChatRequestUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: ChatRequestScalarWhereInput | ChatRequestScalarWhereInput[]
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -3774,6 +5430,20 @@ export namespace Prisma {
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
   }
 
+  export type ChatRequestUncheckedUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<ChatRequestCreateWithoutConversationInput, ChatRequestUncheckedCreateWithoutConversationInput> | ChatRequestCreateWithoutConversationInput[] | ChatRequestUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ChatRequestCreateOrConnectWithoutConversationInput | ChatRequestCreateOrConnectWithoutConversationInput[]
+    upsert?: ChatRequestUpsertWithWhereUniqueWithoutConversationInput | ChatRequestUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: ChatRequestCreateManyConversationInputEnvelope
+    set?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    disconnect?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    delete?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    connect?: ChatRequestWhereUniqueInput | ChatRequestWhereUniqueInput[]
+    update?: ChatRequestUpdateWithWhereUniqueWithoutConversationInput | ChatRequestUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: ChatRequestUpdateManyWithWhereWithoutConversationInput | ChatRequestUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: ChatRequestScalarWhereInput | ChatRequestScalarWhereInput[]
+  }
+
   export type ConversationCreateNestedOneWithoutMessagesInput = {
     create?: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
     connectOrCreate?: ConversationCreateOrConnectWithoutMessagesInput
@@ -3794,6 +5464,38 @@ export namespace Prisma {
     upsert?: ConversationUpsertWithoutMessagesInput
     connect?: ConversationWhereUniqueInput
     update?: XOR<XOR<ConversationUpdateToOneWithWhereWithoutMessagesInput, ConversationUpdateWithoutMessagesInput>, ConversationUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type ConversationCreateNestedOneWithoutChatRequestsInput = {
+    create?: XOR<ConversationCreateWithoutChatRequestsInput, ConversationUncheckedCreateWithoutChatRequestsInput>
+    connectOrCreate?: ConversationCreateOrConnectWithoutChatRequestsInput
+    connect?: ConversationWhereUniqueInput
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
+  export type EnumChatRequestStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ChatRequestStatus
+  }
+
+  export type ConversationUpdateOneWithoutChatRequestsNestedInput = {
+    create?: XOR<ConversationCreateWithoutChatRequestsInput, ConversationUncheckedCreateWithoutChatRequestsInput>
+    connectOrCreate?: ConversationCreateOrConnectWithoutChatRequestsInput
+    upsert?: ConversationUpsertWithoutChatRequestsInput
+    disconnect?: ConversationWhereInput | boolean
+    delete?: ConversationWhereInput | boolean
+    connect?: ConversationWhereUniqueInput
+    update?: XOR<XOR<ConversationUpdateToOneWithWhereWithoutChatRequestsInput, ConversationUpdateWithoutChatRequestsInput>, ConversationUncheckedUpdateWithoutChatRequestsInput>
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -3907,6 +5609,92 @@ export namespace Prisma {
     _max?: NestedEnumMessageRoleFilter<$PrismaModel>
   }
 
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedEnumChatRequestStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatRequestStatus | EnumChatRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatRequestStatusFilter<$PrismaModel> | $Enums.ChatRequestStatus
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumChatRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ChatRequestStatus | EnumChatRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ChatRequestStatus[] | ListEnumChatRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumChatRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.ChatRequestStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumChatRequestStatusFilter<$PrismaModel>
+    _max?: NestedEnumChatRequestStatusFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type MessageCreateWithoutConversationInput = {
     content: string
     role: $Enums.MessageRole
@@ -3927,6 +5715,35 @@ export namespace Prisma {
 
   export type MessageCreateManyConversationInputEnvelope = {
     data: MessageCreateManyConversationInput | MessageCreateManyConversationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChatRequestCreateWithoutConversationInput = {
+    idempotencyKey: string
+    message: string
+    response?: string | null
+    status?: $Enums.ChatRequestStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChatRequestUncheckedCreateWithoutConversationInput = {
+    id?: number
+    idempotencyKey: string
+    message: string
+    response?: string | null
+    status?: $Enums.ChatRequestStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChatRequestCreateOrConnectWithoutConversationInput = {
+    where: ChatRequestWhereUniqueInput
+    create: XOR<ChatRequestCreateWithoutConversationInput, ChatRequestUncheckedCreateWithoutConversationInput>
+  }
+
+  export type ChatRequestCreateManyConversationInputEnvelope = {
+    data: ChatRequestCreateManyConversationInput | ChatRequestCreateManyConversationInput[]
     skipDuplicates?: boolean
   }
 
@@ -3957,15 +5774,47 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Message"> | Date | string
   }
 
+  export type ChatRequestUpsertWithWhereUniqueWithoutConversationInput = {
+    where: ChatRequestWhereUniqueInput
+    update: XOR<ChatRequestUpdateWithoutConversationInput, ChatRequestUncheckedUpdateWithoutConversationInput>
+    create: XOR<ChatRequestCreateWithoutConversationInput, ChatRequestUncheckedCreateWithoutConversationInput>
+  }
+
+  export type ChatRequestUpdateWithWhereUniqueWithoutConversationInput = {
+    where: ChatRequestWhereUniqueInput
+    data: XOR<ChatRequestUpdateWithoutConversationInput, ChatRequestUncheckedUpdateWithoutConversationInput>
+  }
+
+  export type ChatRequestUpdateManyWithWhereWithoutConversationInput = {
+    where: ChatRequestScalarWhereInput
+    data: XOR<ChatRequestUpdateManyMutationInput, ChatRequestUncheckedUpdateManyWithoutConversationInput>
+  }
+
+  export type ChatRequestScalarWhereInput = {
+    AND?: ChatRequestScalarWhereInput | ChatRequestScalarWhereInput[]
+    OR?: ChatRequestScalarWhereInput[]
+    NOT?: ChatRequestScalarWhereInput | ChatRequestScalarWhereInput[]
+    id?: IntFilter<"ChatRequest"> | number
+    idempotencyKey?: StringFilter<"ChatRequest"> | string
+    message?: StringFilter<"ChatRequest"> | string
+    response?: StringNullableFilter<"ChatRequest"> | string | null
+    status?: EnumChatRequestStatusFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    conversationId?: IntNullableFilter<"ChatRequest"> | number | null
+    createdAt?: DateTimeFilter<"ChatRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"ChatRequest"> | Date | string
+  }
+
   export type ConversationCreateWithoutMessagesInput = {
     createdAt?: Date | string
     updatedAt?: Date | string
+    chatRequests?: ChatRequestCreateNestedManyWithoutConversationInput
   }
 
   export type ConversationUncheckedCreateWithoutMessagesInput = {
     id?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    chatRequests?: ChatRequestUncheckedCreateNestedManyWithoutConversationInput
   }
 
   export type ConversationCreateOrConnectWithoutMessagesInput = {
@@ -3987,12 +5836,56 @@ export namespace Prisma {
   export type ConversationUpdateWithoutMessagesInput = {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chatRequests?: ChatRequestUpdateManyWithoutConversationNestedInput
   }
 
   export type ConversationUncheckedUpdateWithoutMessagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chatRequests?: ChatRequestUncheckedUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationCreateWithoutChatRequestsInput = {
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUncheckedCreateWithoutChatRequestsInput = {
+    id?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageUncheckedCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationCreateOrConnectWithoutChatRequestsInput = {
+    where: ConversationWhereUniqueInput
+    create: XOR<ConversationCreateWithoutChatRequestsInput, ConversationUncheckedCreateWithoutChatRequestsInput>
+  }
+
+  export type ConversationUpsertWithoutChatRequestsInput = {
+    update: XOR<ConversationUpdateWithoutChatRequestsInput, ConversationUncheckedUpdateWithoutChatRequestsInput>
+    create: XOR<ConversationCreateWithoutChatRequestsInput, ConversationUncheckedCreateWithoutChatRequestsInput>
+    where?: ConversationWhereInput
+  }
+
+  export type ConversationUpdateToOneWithWhereWithoutChatRequestsInput = {
+    where?: ConversationWhereInput
+    data: XOR<ConversationUpdateWithoutChatRequestsInput, ConversationUncheckedUpdateWithoutChatRequestsInput>
+  }
+
+  export type ConversationUpdateWithoutChatRequestsInput = {
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateWithoutChatRequestsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUncheckedUpdateManyWithoutConversationNestedInput
   }
 
   export type MessageCreateManyConversationInput = {
@@ -4000,6 +5893,16 @@ export namespace Prisma {
     content: string
     role: $Enums.MessageRole
     createdAt?: Date | string
+  }
+
+  export type ChatRequestCreateManyConversationInput = {
+    id?: number
+    idempotencyKey: string
+    message: string
+    response?: string | null
+    status?: $Enums.ChatRequestStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type MessageUpdateWithoutConversationInput = {
@@ -4020,6 +5923,35 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     role?: EnumMessageRoleFieldUpdateOperationsInput | $Enums.MessageRole
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatRequestUpdateWithoutConversationInput = {
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatRequestUncheckedUpdateWithoutConversationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatRequestUncheckedUpdateManyWithoutConversationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    idempotencyKey?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    response?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
