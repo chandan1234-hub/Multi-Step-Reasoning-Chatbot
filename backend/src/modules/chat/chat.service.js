@@ -53,3 +53,51 @@ export async function saveConversation({ conversationId, userMessage, assistantM
     })
 }
 
+// import { chatSchemaValidation } from "../chat/chat.schema.js";
+export async function registerChatRequest({
+    message,
+    conversationId,
+    idempotencyKey
+}) {
+    try {
+        const request = await prisma.ChatRequest.create({
+            data: {
+                message,
+                conversationId,
+                idempotencyKey,
+                status: 'PROCESSING'
+            },
+        });
+        return {
+            isNew: true,
+            request,
+        }
+    } catch (error) {
+        //    postgres unique constraint violation error code is 'P2002'
+        if (error.code === 'P2002') {
+            throw error;
+        }
+        const existingRequest = await prisma.ChatRequest.findUnique({
+            where: {
+                idempotencyKey
+            },
+        });
+        if (!existingRequest) {
+            throw error;
+        }
+        // prevent reuse of a key for a different request
+        if (
+            existingRequest.message !== message || existingRequest.conversationId !== (conversationId ?? null)
+        ) {
+            const conflict = new Error(
+                `Idempotency key ${idempotencyKey} has already been used for a different request`
+            );
+            conflict.statusCode = 409; // Conflict
+            throw conflict;
+        }
+        return {
+            isNew: false,
+            request: existingRequest,
+        }
+    }
+}
