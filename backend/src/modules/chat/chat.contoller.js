@@ -12,7 +12,7 @@ export async function chatController(request, reply) {
     if (!validation.success) {
         return {
             success: false,
-            error: {
+            error: { 
                 message: validation.error.errors
             }
         };
@@ -24,7 +24,11 @@ export async function chatController(request, reply) {
     const answer = await processChatMessage(message);
 
     // save the user and assistant messages to the database
-    const converstation = await saveConversation({ conversationId, message });
+    const converstation = await saveConversation({ 
+        conversationId, 
+        userMessage: message,
+        assistantMessage: answer.message
+    });
 
     // return the response 
     return reply.status(200).send({
