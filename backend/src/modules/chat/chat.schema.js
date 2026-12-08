@@ -18,6 +18,11 @@ const chatSchemaValidation = z.object({
         .int()
         .positive()
         .optional(),
-})
+
+    idempotencyKey: z
+        .string()
+        .uuid("Invalid idempotency key")
+
+});
 
 export { chatSchemaValidation };
