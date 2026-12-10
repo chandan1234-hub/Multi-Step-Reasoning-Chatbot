@@ -3371,11 +3371,13 @@ export namespace Prisma {
 
   export type ChatRequestAvgAggregateOutputType = {
     id: number | null
+    requestedConversationId: number | null
     conversationId: number | null
   }
 
   export type ChatRequestSumAggregateOutputType = {
     id: number | null
+    requestedConversationId: number | null
     conversationId: number | null
   }
 
@@ -3385,6 +3387,7 @@ export namespace Prisma {
     message: string | null
     response: string | null
     status: $Enums.ChatRequestStatus | null
+    requestedConversationId: number | null
     conversationId: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -3396,6 +3399,7 @@ export namespace Prisma {
     message: string | null
     response: string | null
     status: $Enums.ChatRequestStatus | null
+    requestedConversationId: number | null
     conversationId: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -3407,6 +3411,7 @@ export namespace Prisma {
     message: number
     response: number
     status: number
+    requestedConversationId: number
     conversationId: number
     createdAt: number
     updatedAt: number
@@ -3416,11 +3421,13 @@ export namespace Prisma {
 
   export type ChatRequestAvgAggregateInputType = {
     id?: true
+    requestedConversationId?: true
     conversationId?: true
   }
 
   export type ChatRequestSumAggregateInputType = {
     id?: true
+    requestedConversationId?: true
     conversationId?: true
   }
 
@@ -3430,6 +3437,7 @@ export namespace Prisma {
     message?: true
     response?: true
     status?: true
+    requestedConversationId?: true
     conversationId?: true
     createdAt?: true
     updatedAt?: true
@@ -3441,6 +3449,7 @@ export namespace Prisma {
     message?: true
     response?: true
     status?: true
+    requestedConversationId?: true
     conversationId?: true
     createdAt?: true
     updatedAt?: true
@@ -3452,6 +3461,7 @@ export namespace Prisma {
     message?: true
     response?: true
     status?: true
+    requestedConversationId?: true
     conversationId?: true
     createdAt?: true
     updatedAt?: true
@@ -3550,6 +3560,7 @@ export namespace Prisma {
     message: string
     response: string | null
     status: $Enums.ChatRequestStatus
+    requestedConversationId: number | null
     conversationId: number | null
     createdAt: Date
     updatedAt: Date
@@ -3580,6 +3591,7 @@ export namespace Prisma {
     message?: boolean
     response?: boolean
     status?: boolean
+    requestedConversationId?: boolean
     conversationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3592,6 +3604,7 @@ export namespace Prisma {
     message?: boolean
     response?: boolean
     status?: boolean
+    requestedConversationId?: boolean
     conversationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3604,6 +3617,7 @@ export namespace Prisma {
     message?: boolean
     response?: boolean
     status?: boolean
+    requestedConversationId?: boolean
     conversationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -3616,12 +3630,13 @@ export namespace Prisma {
     message?: boolean
     response?: boolean
     status?: boolean
+    requestedConversationId?: boolean
     conversationId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ChatRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idempotencyKey" | "message" | "response" | "status" | "conversationId" | "createdAt" | "updatedAt", ExtArgs["result"]["chatRequest"]>
+  export type ChatRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "idempotencyKey" | "message" | "response" | "status" | "requestedConversationId" | "conversationId" | "createdAt" | "updatedAt", ExtArgs["result"]["chatRequest"]>
   export type ChatRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     conversation?: boolean | ChatRequest$conversationArgs<ExtArgs>
   }
@@ -3643,6 +3658,7 @@ export namespace Prisma {
       message: string
       response: string | null
       status: $Enums.ChatRequestStatus
+      requestedConversationId: number | null
       conversationId: number | null
       createdAt: Date
       updatedAt: Date
@@ -4075,6 +4091,7 @@ export namespace Prisma {
     readonly message: FieldRef<"ChatRequest", 'String'>
     readonly response: FieldRef<"ChatRequest", 'String'>
     readonly status: FieldRef<"ChatRequest", 'ChatRequestStatus'>
+    readonly requestedConversationId: FieldRef<"ChatRequest", 'Int'>
     readonly conversationId: FieldRef<"ChatRequest", 'Int'>
     readonly createdAt: FieldRef<"ChatRequest", 'DateTime'>
     readonly updatedAt: FieldRef<"ChatRequest", 'DateTime'>
@@ -4556,6 +4573,7 @@ export namespace Prisma {
     message: 'message',
     response: 'response',
     status: 'status',
+    requestedConversationId: 'requestedConversationId',
     conversationId: 'conversationId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -4796,6 +4814,7 @@ export namespace Prisma {
     message?: StringFilter<"ChatRequest"> | string
     response?: StringNullableFilter<"ChatRequest"> | string | null
     status?: EnumChatRequestStatusFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    requestedConversationId?: IntNullableFilter<"ChatRequest"> | number | null
     conversationId?: IntNullableFilter<"ChatRequest"> | number | null
     createdAt?: DateTimeFilter<"ChatRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ChatRequest"> | Date | string
@@ -4808,6 +4827,7 @@ export namespace Prisma {
     message?: SortOrder
     response?: SortOrderInput | SortOrder
     status?: SortOrder
+    requestedConversationId?: SortOrderInput | SortOrder
     conversationId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -4823,6 +4843,7 @@ export namespace Prisma {
     message?: StringFilter<"ChatRequest"> | string
     response?: StringNullableFilter<"ChatRequest"> | string | null
     status?: EnumChatRequestStatusFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    requestedConversationId?: IntNullableFilter<"ChatRequest"> | number | null
     conversationId?: IntNullableFilter<"ChatRequest"> | number | null
     createdAt?: DateTimeFilter<"ChatRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ChatRequest"> | Date | string
@@ -4835,6 +4856,7 @@ export namespace Prisma {
     message?: SortOrder
     response?: SortOrderInput | SortOrder
     status?: SortOrder
+    requestedConversationId?: SortOrderInput | SortOrder
     conversationId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -4854,6 +4876,7 @@ export namespace Prisma {
     message?: StringWithAggregatesFilter<"ChatRequest"> | string
     response?: StringNullableWithAggregatesFilter<"ChatRequest"> | string | null
     status?: EnumChatRequestStatusWithAggregatesFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    requestedConversationId?: IntNullableWithAggregatesFilter<"ChatRequest"> | number | null
     conversationId?: IntNullableWithAggregatesFilter<"ChatRequest"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"ChatRequest"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ChatRequest"> | Date | string
@@ -4963,6 +4986,7 @@ export namespace Prisma {
     message: string
     response?: string | null
     status?: $Enums.ChatRequestStatus
+    requestedConversationId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conversation?: ConversationCreateNestedOneWithoutChatRequestsInput
@@ -4974,6 +4998,7 @@ export namespace Prisma {
     message: string
     response?: string | null
     status?: $Enums.ChatRequestStatus
+    requestedConversationId?: number | null
     conversationId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -4984,6 +5009,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conversation?: ConversationUpdateOneWithoutChatRequestsNestedInput
@@ -4995,6 +5021,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     conversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5006,6 +5033,7 @@ export namespace Prisma {
     message: string
     response?: string | null
     status?: $Enums.ChatRequestStatus
+    requestedConversationId?: number | null
     conversationId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -5016,6 +5044,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5026,6 +5055,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     conversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -5267,6 +5297,7 @@ export namespace Prisma {
     message?: SortOrder
     response?: SortOrder
     status?: SortOrder
+    requestedConversationId?: SortOrder
     conversationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -5274,6 +5305,7 @@ export namespace Prisma {
 
   export type ChatRequestAvgOrderByAggregateInput = {
     id?: SortOrder
+    requestedConversationId?: SortOrder
     conversationId?: SortOrder
   }
 
@@ -5283,6 +5315,7 @@ export namespace Prisma {
     message?: SortOrder
     response?: SortOrder
     status?: SortOrder
+    requestedConversationId?: SortOrder
     conversationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -5294,6 +5327,7 @@ export namespace Prisma {
     message?: SortOrder
     response?: SortOrder
     status?: SortOrder
+    requestedConversationId?: SortOrder
     conversationId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -5301,6 +5335,7 @@ export namespace Prisma {
 
   export type ChatRequestSumOrderByAggregateInput = {
     id?: SortOrder
+    requestedConversationId?: SortOrder
     conversationId?: SortOrder
   }
 
@@ -5480,6 +5515,14 @@ export namespace Prisma {
     set?: $Enums.ChatRequestStatus
   }
 
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type ConversationUpdateOneWithoutChatRequestsNestedInput = {
     create?: XOR<ConversationCreateWithoutChatRequestsInput, ConversationUncheckedCreateWithoutChatRequestsInput>
     connectOrCreate?: ConversationCreateOrConnectWithoutChatRequestsInput
@@ -5488,14 +5531,6 @@ export namespace Prisma {
     delete?: ConversationWhereInput | boolean
     connect?: ConversationWhereUniqueInput
     update?: XOR<XOR<ConversationUpdateToOneWithWhereWithoutChatRequestsInput, ConversationUpdateWithoutChatRequestsInput>, ConversationUncheckedUpdateWithoutChatRequestsInput>
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -5723,6 +5758,7 @@ export namespace Prisma {
     message: string
     response?: string | null
     status?: $Enums.ChatRequestStatus
+    requestedConversationId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -5733,6 +5769,7 @@ export namespace Prisma {
     message: string
     response?: string | null
     status?: $Enums.ChatRequestStatus
+    requestedConversationId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -5799,6 +5836,7 @@ export namespace Prisma {
     message?: StringFilter<"ChatRequest"> | string
     response?: StringNullableFilter<"ChatRequest"> | string | null
     status?: EnumChatRequestStatusFilter<"ChatRequest"> | $Enums.ChatRequestStatus
+    requestedConversationId?: IntNullableFilter<"ChatRequest"> | number | null
     conversationId?: IntNullableFilter<"ChatRequest"> | number | null
     createdAt?: DateTimeFilter<"ChatRequest"> | Date | string
     updatedAt?: DateTimeFilter<"ChatRequest"> | Date | string
@@ -5901,6 +5939,7 @@ export namespace Prisma {
     message: string
     response?: string | null
     status?: $Enums.ChatRequestStatus
+    requestedConversationId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -5930,6 +5969,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5940,6 +5980,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -5950,6 +5991,7 @@ export namespace Prisma {
     message?: StringFieldUpdateOperationsInput | string
     response?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumChatRequestStatusFieldUpdateOperationsInput | $Enums.ChatRequestStatus
+    requestedConversationId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
