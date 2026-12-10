@@ -1,7 +1,11 @@
+import { success } from "zod";
 import { chatSchemaValidation } from "./chat.schema.js";
 import {
+    registerChatRequest,
+    saveConversation,
+    handleExistingChatRequest,
     processChatMessage,
-    saveConversation
+    completeChatRequest
 } from "./chat.service.js";
 
 
@@ -12,29 +16,45 @@ export async function chatController(request, reply) {
     if (!validation.success) {
         return {
             success: false,
-            error: { 
+            error: {
                 message: validation.error.errors
             }
         };
     }
     // extract the message from the validated data
-    const { message, conversationId } = validation.data;
+    const { message, conversationId, idempotencyKey } = validation.data;
 
+
+    const registration = await registerChatRequest({
+        idempotencyKey,
+        message,
+        conversationId
+    });
+    if (registration.isNew) {
+        const result = await handleExistingChatRequest(
+            registration.request
+        );
+        return reply.status(result.statusCode).send(result.data)
+    }
     // generate the ai response
     const answer = await processChatMessage(message);
 
-    // save the user and assistant messages to the database
-    const converstation = await saveConversation({ 
-        conversationId, 
-        userMessage: message,
-        assistantMessage: answer.message
-    });
 
-    // return the response 
-    return reply.status(200).send({
-        success: true,
-        conversationId: conversation.conversationId,
-        message: answer.message
+    try {
+        const answer = await processChatMessage(message)
+        const result = await completeChatRequest({
+            requestId: registration.request.id,
+            requestedConversationId: conversationId,
+            userMessage: message,
+            assistantMessage: answer.message
+        })
+        return reply.status(200).send({
+            success: true,
+            conversationId: result.conversationId,
+            message: result.response
+        })
+    } catch (error) {
+        request.log.error(error)
+        throw error;
     }
-    )
 }
