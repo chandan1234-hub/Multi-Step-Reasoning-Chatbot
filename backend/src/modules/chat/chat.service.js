@@ -86,18 +86,125 @@ export async function registerChatRequest({
             throw error;
         }
         // prevent reuse of a key for a different request
-        if (
-            existingRequest.message !== message || existingRequest.conversationId !== (conversationId ?? null)
-        ) {
-            const conflict = new Error(
-                `Idempotency key ${idempotencyKey} has already been used for a different request`
-            );
-            conflict.statusCode = 409; // Conflict
-            throw conflict;
+        const isDifferentRequest = existingRequest.message !== message || existingRequest.requestedConversationId !== (conversationId ?? null);
+
+        if (isDifferentRequest) {
+            const conflic = new Error(`Idempotency key ${idempotencyKey} has already been used for a different request`);
+            conflic.statusCode = 409;
+            throw conflic;
         }
         return {
             isNew: false,
             request: existingRequest,
         }
     }
+}
+
+export async function handleExistingChatRequest(request) {
+
+    // Implementation for handling existing chat requests
+
+    if (request.status === 'COMPLETED') {
+        return {
+            statuscode: 200,
+            data: {
+                success: true,
+                converstaionId: request.conversationId,
+                message: request.response
+            }
+        }
+    }
+    if (request.status === 'PROCESSING') {
+        return {
+            // HTTP status code 202 (Accepted) means a server has received and understood a request, and has accepted it for processing, though the work is not finished yet.
+            statuscode: 202,
+            data: {
+                success: true,
+                message: "Request is still being processed. ",
+                status: request.status
+            }
+        }
+    }
+    if (request.status === 'FAILED') {
+        return {
+            statuscode: 409,
+            data: {
+                success: false,
+                message: "Request has failed. Please try again.",
+                status: request.status
+            }
+        }
+    }
+    throw new Error(`Unknown request status: ${request.status}`);
+}
+
+export async function completeChatRequest({
+    requestId,
+    requestedConversationId,
+    userMessage,
+    assistantMessage
+}) {
+    return prisma.$transaction(async (prisma) => {
+        let converstaion;
+
+        // if the converstation exist it will check using the converstaion id 
+        if (requestedConversationId !== undefined) {
+            converstaion = await prisma.conversation.findUnique({
+                where: {
+                    id: requestedConversationId,
+                },
+                select: {
+                    id: true,
+                },
+            });
+            if (!converstaion) {
+                const error = new Error("conversation Not found")
+                error.statusCode = 404;
+                throw error;
+            }
+        } else {
+            // if the conversation id not created it creates a new conversation with the conversation id
+            converstaion = await prisma.conversation.create({
+                data: {},
+                select: {
+                    id: true,
+                }
+            });
+        }
+
+        await prisma.message.createMany({
+            data: [
+                {
+                    converstaionId: converstaion.id,
+                    content: userMessage,
+                    role: "USER",
+                },
+                {
+                    conversationId: converstaion.id,
+                    content: assistantMessage,
+                    role: "ASSISTANT"
+                }
+            ]
+        })
+        const updateRequest = await prisma.ChatRequest.updateMany({
+            where: {
+                id: requestId,
+                status: "PROCESSING"
+            },
+            data: {
+                converstaionId: converstaion.id,
+                response: assistantMessage,
+                status: "COMPLETED"
+            }
+        })
+
+        if (updateRequest.count !== 1) {
+            throw new Error("Unable to complete chat request")
+
+        }
+        return {
+            converstaionId: converstaion.id,
+            response: assistantMessage,
+        }
+    })
 }
