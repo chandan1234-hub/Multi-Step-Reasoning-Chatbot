@@ -140,6 +140,7 @@ exports.Prisma.ChatRequestScalarFieldEnum = {
   message: 'message',
   response: 'response',
   status: 'status',
+  requestedConversationId: 'requestedConversationId',
   conversationId: 'conversationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
