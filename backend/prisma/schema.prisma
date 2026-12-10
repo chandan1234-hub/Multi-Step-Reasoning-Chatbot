@@ -52,8 +52,9 @@ model ChatRequest {
   response       String?           @db.Text
   status         ChatRequestStatus @default(PROCESSING)
 
-  conversationId Int?
-  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  requestedConversationId Int?
+  conversationId          Int?
+  conversation            Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
