@@ -1,11 +1,10 @@
-import { success } from "zod";
 import { chatSchemaValidation } from "./chat.schema.js";
 import {
     registerChatRequest,
-    saveConversation,
     handleExistingChatRequest,
     processChatMessage,
-    completeChatRequest
+    completeChatRequest,
+    failChatRequest
 } from "./chat.service.js";
 
 
@@ -30,16 +29,13 @@ export async function chatController(request, reply) {
         message,
         conversationId
     });
-    if (registration.isNew) {
+    if (!registration.isNew) {
         const result = await handleExistingChatRequest(
             registration.request
         );
         return reply.status(result.statusCode).send(result.data)
     }
     // generate the ai response
-    const answer = await processChatMessage(message);
-
-
     try {
         const answer = await processChatMessage(message)
         const result = await completeChatRequest({
@@ -55,6 +51,12 @@ export async function chatController(request, reply) {
         })
     } catch (error) {
         request.log.error(error)
+        try {
+            await failChatRequest(registration.request.id)
+        } catch (failureerror) {
+            request.log.error(failureerror)
+        }
         throw error;
     }
 }
+

@@ -208,3 +208,15 @@ export async function completeChatRequest({
         }
     })
 }
+
+export async function failChatRequest(requestId){
+    return prisma.ChatRequest.updateMany({
+        where:{
+            id : requestId,
+            status:"PROCESSING"
+        },
+        data:{
+            status:"FAILED"
+        },
+    });
+}
