@@ -1,5 +1,5 @@
 import { prisma } from "./prisma.config.js";
-import { saveUserMessage } from "../modules/chat/chat.service.js";
+import { saveConversation,getConversationHistory } from "../modules/chat/chat.service.js";
 
 
 async function testConversation() {
@@ -8,25 +8,27 @@ async function testConversation() {
     try {
         // test case 1: create a new conversation and save the first message
 
-        const firstMessageResult = await saveUserMessage({
-            message: "can you explain me what is JavaScript?",
+        const firstMessageResult = await saveConversation({
+            userMessage: "can you explain me what is JavaScript?",
+            assistantMessage:"Javascript is a programming language"
         })
         conversationId = firstMessageResult.conversationId;
         console.log("Test case 1: New conversation created with ID:", conversationId);
 
-        let messages = await prisma.message.findMany({
+        let messages = await prisma.Message.findMany({
             where: { conversationId },
             orderBy: [{ createdAt: 'asc' }, { id: "asc" }],
         });
         console.log("Messages in the conversation:", messages);
 
         // test case 2: continue the conversation by saving a second message
-        const secondMessageResult = await saveUserMessage({
+        const secondMessageResult = await saveConversation({
             conversationId,
-            message: "what is the methods and classes in it?"
+            userMessage: "what is the methods and classes in it?",
+            assistantMessage:"Classes are templates for creating objects, while methods are functions defined inside objects or classes."
         });
         console.log("Test case 2: Second message saved in conversation:", secondMessageResult.conversationId);
-        messages = await prisma.message.findMany({
+        messages = await prisma.Message.findMany({
             where: { conversationId },
             orderBy: [{ createdAt: 'asc' }, { id: "asc" }],
         });
@@ -34,9 +36,10 @@ async function testConversation() {
 
         // test 3 : try a converstation with a non-existing conversationId
         try {
-            await saveUserMessage({
+            await saveConversation({
                 conversationId: -1,
-                message: "what is rag?"
+                 userMessage: "What is RAG?",
+                assistantMessage: "RAG stands for Retrieval-Augmented Generation.",
             });
 
             throw new Error("Test case 3 failed: Expected an error for non-existing conversationId");
@@ -47,6 +50,13 @@ async function testConversation() {
                 throw new Error("Test case 3 failed: Unexpected error for non-existing conversationId");
             }
         }
+        // test4 : retrieve conversation history
+
+        const history = await getConversationHistory({
+            conversationId,
+            limit:10
+        })
+        console.log("Test 4: Retrieved conversation history:", history);
     } catch (error) {
         console.error("Error during test conversation:", error);
     } finally {

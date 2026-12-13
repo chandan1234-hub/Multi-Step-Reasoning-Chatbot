@@ -33,14 +33,14 @@ export async function saveConversation({ conversationId, userMessage, assistantM
         }
 
         // If either insert fails, Prisma rolls back the transaction.
-        await prisma.message.create({
+        await prisma.Message.create({
             data: {
                 conversationId: conversation.id,
                 content: userMessage,
                 role: 'USER'
             }
         })
-        await prisma.message.create({
+        await prisma.Message.create({
             data: {
                 conversationId: conversation.id,
                 content: assistantMessage,
@@ -74,7 +74,7 @@ export async function registerChatRequest({
         }
     } catch (error) {
         //    postgres unique constraint violation error code is 'P2002'
-        if (error.code === 'P2002') {
+        if (error.code !== 'P2002') {
             throw error;
         }
         const existingRequest = await prisma.ChatRequest.findUnique({
@@ -145,11 +145,11 @@ export async function completeChatRequest({
     assistantMessage
 }) {
     return prisma.$transaction(async (prisma) => {
-        let converstaion;
+        let conversation;
 
         // if the converstation exist it will check using the converstaion id 
         if (requestedConversationId !== undefined) {
-            converstaion = await prisma.conversation.findUnique({
+            conversation = await prisma.conversation.findUnique({
                 where: {
                     id: requestedConversationId,
                 },
@@ -157,14 +157,14 @@ export async function completeChatRequest({
                     id: true,
                 },
             });
-            if (!converstaion) {
+            if (!conversation) {
                 const error = new Error("conversation Not found")
                 error.statusCode = 404;
                 throw error;
             }
         } else {
             // if the conversation id not created it creates a new conversation with the conversation id
-            converstaion = await prisma.conversation.create({
+            conversation = await prisma.conversation.create({
                 data: {},
                 select: {
                     id: true,
@@ -172,15 +172,15 @@ export async function completeChatRequest({
             });
         }
 
-        await prisma.message.createMany({
+        await prisma.Message.createMany({
             data: [
                 {
-                    converstaionId: converstaion.id,
+                    converstaionId: conversation.id,
                     content: userMessage,
                     role: "USER",
                 },
                 {
-                    conversationId: converstaion.id,
+                    conversationId: conversation.id,
                     content: assistantMessage,
                     role: "ASSISTANT"
                 }
@@ -192,7 +192,7 @@ export async function completeChatRequest({
                 status: "PROCESSING"
             },
             data: {
-                converstaionId: converstaion.id,
+                converstaionId: conversation.id,
                 response: assistantMessage,
                 status: "COMPLETED"
             }
@@ -203,20 +203,56 @@ export async function completeChatRequest({
 
         }
         return {
-            converstaionId: converstaion.id,
+            converstaionId: conversation.id,
             response: assistantMessage,
         }
     })
 }
 
-export async function failChatRequest(requestId){
+export async function failChatRequest(requestId) {
     return prisma.ChatRequest.updateMany({
-        where:{
-            id : requestId,
-            status:"PROCESSING"
+        where: {
+            id: requestId,
+            status: "PROCESSING"
         },
-        data:{
-            status:"FAILED"
+        data: {
+            status: "FAILED"
         },
     });
+}
+
+export async function getConversationHistory({
+    conversationId,
+    limit = 10
+}) {
+    if (conversationId === undefined) {
+        return [];
+    }
+    const conversation = await prisma.conversation.findUnique({
+        where: {
+            id: conversationId
+        },
+        select: {
+            messages: {
+                // We limit the number of retrieved messages.
+                take: limit,
+                orderBy: [
+                    // We want the latest messages, not the oldest ones.
+                    { createdAt: "desc" },
+                    { id: "desc" }
+                ],
+                select: {
+                    role: true,
+                    content: true
+                }
+            }
+        }
+    })
+    if (!conversation) {
+        const error = new Error("Conversation not found")
+        error.statusCode = 404
+        throw error
+    }
+    // reverse is use for : to arrange the message in chronological order 
+    return conversation.messages.reverse()
 }

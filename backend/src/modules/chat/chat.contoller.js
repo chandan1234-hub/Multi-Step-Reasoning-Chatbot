@@ -4,7 +4,7 @@ import {
     handleExistingChatRequest,
     processChatMessage,
     completeChatRequest,
-    failChatRequest
+    failChatRequest,
 } from "./chat.service.js";
 
 
