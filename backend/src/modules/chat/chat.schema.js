@@ -17,6 +17,7 @@ const chatSchemaValidation = z.object({
         .number()
         .int()
         .positive()
+        .nullable()
         .optional(),
 
     idempotencyKey: z
