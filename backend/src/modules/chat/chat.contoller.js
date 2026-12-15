@@ -1,3 +1,4 @@
+import { success } from "zod";
 import { chatSchemaValidation } from "./chat.schema.js";
 import {
     registerChatRequest,
@@ -16,28 +17,38 @@ export async function chatController(request, reply) {
         return {
             success: false,
             error: {
-                message: validation.error.errors
+                message: "validation failed",
+                issues: validation.error.issues
             }
         };
     }
     // extract the message from the validated data
     const { message, conversationId, idempotencyKey } = validation.data;
+    let registration;
+    try {
 
-
-    const registration = await registerChatRequest({
-        idempotencyKey,
-        message,
-        conversationId
-    });
-    if (!registration.isNew) {
-        const result = await handleExistingChatRequest(
-            registration.request
-        );
-        return reply.status(result.statusCode).send(result.data)
+        registration = await registerChatRequest({
+            idempotencyKey,
+            message,
+            conversationId
+        });
+    } catch (error) {
+        if (error.statusCode === 409) {
+            return reply.status(409).send({
+                success: false,
+                error: {
+                    message: error.message
+                }
+            })
+        }
     }
     // generate the ai response
     try {
-        const answer = await processChatMessage(message)
+        const answer = await processChatMessage({
+            message,
+            conversationId
+        }
+        )
         const result = await completeChatRequest({
             requestId: registration.request.id,
             requestedConversationId: conversationId,
