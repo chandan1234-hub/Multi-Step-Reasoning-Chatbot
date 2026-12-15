@@ -1,11 +1,20 @@
 import { directAnswerService } from "../../ai/agents/directAnswer.service.js";
 
 // call the direct answer service to generate a direct answer for the provided message and return the answer
-export async function processChatMessage(message) {
-    const answer = await directAnswerService(message);
-
+export async function processChatMessage({
+    message,
+    conversationId
+}) {
+    const history = await getConversationHistory({
+        conversationId,
+        limit: 10
+    })
+    const answer = await directAnswerService({
+        message,
+        history
+    })
     return {
-        message: answer,
+        message: answer
     }
 }
 
@@ -63,7 +72,7 @@ export async function registerChatRequest({
         const request = await prisma.ChatRequest.create({
             data: {
                 message,
-                conversationId,
+                requestedConversationId: conversationId ?? null,
                 idempotencyKey,
                 status: 'PROCESSING'
             },
@@ -109,7 +118,7 @@ export async function handleExistingChatRequest(request) {
             statuscode: 200,
             data: {
                 success: true,
-                converstaionId: request.conversationId,
+                conversationId: request.conversationId,
                 message: request.response
             }
         }
@@ -147,8 +156,8 @@ export async function completeChatRequest({
     return prisma.$transaction(async (prisma) => {
         let conversation;
 
-        // if the converstation exist it will check using the converstaion id 
-        if (requestedConversationId !== undefined) {
+        // if the conversation exist it will check using the converstaion id 
+        if (requestedConversationId !== undefined && requestedConversationId !== null) {
             conversation = await prisma.conversation.findUnique({
                 where: {
                     id: requestedConversationId,
@@ -175,7 +184,7 @@ export async function completeChatRequest({
         await prisma.Message.createMany({
             data: [
                 {
-                    converstaionId: conversation.id,
+                    conversationId: conversation.id,
                     content: userMessage,
                     role: "USER",
                 },
@@ -192,7 +201,7 @@ export async function completeChatRequest({
                 status: "PROCESSING"
             },
             data: {
-                converstaionId: conversation.id,
+                conversationId: conversation.id,
                 response: assistantMessage,
                 status: "COMPLETED"
             }
@@ -203,7 +212,7 @@ export async function completeChatRequest({
 
         }
         return {
-            converstaionId: conversation.id,
+            conversationId: conversation.id,
             response: assistantMessage,
         }
     })
@@ -225,7 +234,7 @@ export async function getConversationHistory({
     conversationId,
     limit = 10
 }) {
-    if (conversationId === undefined) {
+    if (conversationId === undefined || conversationId === null) {
         return [];
     }
     const conversation = await prisma.conversation.findUnique({
