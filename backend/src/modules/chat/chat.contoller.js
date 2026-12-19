@@ -44,9 +44,10 @@ export async function chatController(request, reply) {
     }
     if (!registration.isNew) {
         const result = await handleExistingChatRequest(registration.request);
-        console.log("Returned result:", result);
-        console.log("Returned statusCode:", result.statusCode);
-        return reply.status(result.statusCode).send(result.data)
+        if (!request.shouldProcess) {
+            return reply.status(result.statusCode).send(result.data)
+            // The controller will now continue into your existing processing block when shouldProcess is true.
+        }
     }
     // generate the ai response
     try {
