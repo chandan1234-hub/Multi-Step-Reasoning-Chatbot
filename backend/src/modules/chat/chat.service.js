@@ -115,7 +115,7 @@ export async function handleExistingChatRequest(request) {
 
     if (request.status === 'COMPLETED') {
         return {
-            statuscode: 200,
+            statusCode: 200,
             data: {
                 success: true,
                 conversationId: request.conversationId,
@@ -126,7 +126,7 @@ export async function handleExistingChatRequest(request) {
     if (request.status === 'PROCESSING') {
         return {
             // HTTP status code 202 (Accepted) means a server has received and understood a request, and has accepted it for processing, though the work is not finished yet.
-            statuscode: 202,
+            statusCode: 202,
             data: {
                 success: true,
                 message: "Request is still being processed. ",
@@ -136,7 +136,7 @@ export async function handleExistingChatRequest(request) {
     }
     if (request.status === 'FAILED') {
         return {
-            statuscode: 409,
+            statusCode: 409,
             data: {
                 success: false,
                 message: "Request has failed. Please try again.",
