@@ -135,14 +135,29 @@ export async function handleExistingChatRequest(request) {
         }
     }
     if (request.status === 'FAILED') {
-        return {
-            statusCode: 409,
-            data: {
-                success: false,
-                message: "Request has failed. Please try again.",
-                status: request.status
+        const claimed = await claimFailedChatRequest(request.id);
+
+
+        if (claimed) {
+            return {
+                shouldProcess: true,
+                request
             }
         }
+        const latestrequest = await prisma.ChatRequest.findUnique({
+            where: {
+                id: request.id,
+            }
+        })
+        return handleExistingChatRequest(latestrequest)
+        //Understand what's happening
+        /*
+When the request is FAILED:
+1. We attempt the conditional update.
+2. If claimed is true, we tell the controller to process the request.
+3. If claimed is false, another request may have changed its status.
+4. We fetch the latest database state and handle that state instead.
+*/
     }
     throw new Error(`Unknown request status: ${request.status}`);
 }
@@ -265,3 +280,20 @@ export async function getConversationHistory({
     // reverse is use for : to arrange the message in chronological order 
     return conversation.messages.reverse()
 }
+
+export async function claimFailedChatRequest(requestId) {
+    const result = await prisma.ChatRequest.updateMany({
+        where: {
+            id: requestId,
+            status: "FAILED"
+        },
+        data: {
+            status: "PROCESSING",
+        },
+    })
+
+    return result.count === 1
+}
+// What does this function return?
+// - true: This request successfully changed FAILED to PROCESSING. It owns the retry claim.
+// - false: The request was no longer FAILED, so this request did not claim it.
