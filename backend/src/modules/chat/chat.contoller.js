@@ -1,4 +1,3 @@
-import { success } from "zod";
 import { chatSchemaValidation } from "./chat.schema.js";
 import {
     registerChatRequest,
@@ -41,6 +40,13 @@ export async function chatController(request, reply) {
                 }
             })
         }
+        throw error;
+    }
+    if (!registration.isNew) {
+        const result = await handleExistingChatRequest(registration.request);
+        console.log("Returned result:", result);
+        console.log("Returned statusCode:", result.statusCode);
+        return reply.status(result.statusCode).send(result.data)
     }
     // generate the ai response
     try {
@@ -67,6 +73,7 @@ export async function chatController(request, reply) {
         } catch (failureerror) {
             request.log.error(failureerror)
         }
+
         throw error;
     }
 }
