@@ -44,7 +44,7 @@ export async function chatController(request, reply) {
     }
     if (!registration.isNew) {
         const result = await handleExistingChatRequest(registration.request);
-        if (!request.shouldProcess) {
+        if (!result.shouldProcess) {
             return reply.status(result.statusCode).send(result.data)
             // The controller will now continue into your existing processing block when shouldProcess is true.
         }
