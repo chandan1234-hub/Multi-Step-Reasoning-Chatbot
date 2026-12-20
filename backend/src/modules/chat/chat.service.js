@@ -149,7 +149,15 @@ export async function handleExistingChatRequest(request) {
                 id: request.id,
             }
         })
-        return handleExistingChatRequest(latestrequest)
+        if(!latestrequest){
+            throw new Error("there is no request found")
+        }
+
+        // IF THE request still fails
+        if(latestrequest.status==="FAILED"){
+            throw new Error("unable to claim failed chat request")
+        }
+        return await handleExistingChatRequest(latestrequest)
         //Understand what's happening
         /*
 When the request is FAILED:
