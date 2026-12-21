@@ -51,6 +51,9 @@ model ChatRequest {
   message        String            @db.Text
   response       String?           @db.Text
   status         ChatRequestStatus @default(PROCESSING)
+  processingToken        String?
+  processingVersion       Int             @default(0)
+  leaseExpiresAt          DateTime?
 
   requestedConversationId Int?
   conversationId          Int?
@@ -60,5 +63,6 @@ model ChatRequest {
   updatedAt DateTime @updatedAt
 
   @@index([status, createdAt])
+  @@index([status, leaseExpiresAt])
   @@map("ChatRequest")
 }
