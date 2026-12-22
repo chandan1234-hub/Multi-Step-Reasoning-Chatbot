@@ -80,7 +80,7 @@ export async function registerChatRequest({
                 idempotencyKey,
                 status: 'PROCESSING',
                 processingToken,
-                processingVersion,
+                processingVersion: 1,
                 leaseExpiresAt
             },
         });
@@ -93,14 +93,14 @@ export async function registerChatRequest({
         if (error.code !== 'P2002') {
             throw error;
         }
-        const existingRequest = await prisma.ChatRequest.findUnique({
-            where: {
-                idempotencyKey
-            },
-        });
-        if (!existingRequest) {
-            throw error;
-        }
+    }
+    const existingRequest = await prisma.ChatRequest.findUnique({
+        where: {
+            idempotencyKey
+        },
+    });
+    if (!existingRequest) {
+        throw error;
     }
     // prevent reuse of a key for a different request
     const isDifferentRequest = existingRequest.message !== message || existingRequest.requestedConversationId !== (conversationId ?? null);
