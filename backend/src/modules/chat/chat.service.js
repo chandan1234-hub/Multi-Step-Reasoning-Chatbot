@@ -61,20 +61,27 @@ export async function saveConversation({ conversationId, userMessage, assistantM
         }
     })
 }
-
+import { randomUUID } from "node:crypto"
 // import { chatSchemaValidation } from "../chat/chat.schema.js";
 export async function registerChatRequest({
     message,
     conversationId,
     idempotencyKey
 }) {
+    const processingToken = randomUUID();
+    const leaseExpiresAt = new Date(
+        Date.now() + 2 * 60 * 1000
+    )
     try {
         const request = await prisma.ChatRequest.create({
             data: {
                 message,
                 requestedConversationId: conversationId ?? null,
                 idempotencyKey,
-                status: 'PROCESSING'
+                status: 'PROCESSING',
+                processingToken,
+                processingVersion,
+                leaseExpiresAt
             },
         });
         return {
@@ -94,18 +101,18 @@ export async function registerChatRequest({
         if (!existingRequest) {
             throw error;
         }
-        // prevent reuse of a key for a different request
-        const isDifferentRequest = existingRequest.message !== message || existingRequest.requestedConversationId !== (conversationId ?? null);
+    }
+    // prevent reuse of a key for a different request
+    const isDifferentRequest = existingRequest.message !== message || existingRequest.requestedConversationId !== (conversationId ?? null);
 
-        if (isDifferentRequest) {
-            const conflic = new Error(`Idempotency key ${idempotencyKey} has already been used for a different request`);
-            conflic.statusCode = 409;
-            throw conflic;
-        }
-        return {
-            isNew: false,
-            request: existingRequest,
-        }
+    if (isDifferentRequest) {
+        const conflic = new Error(`Idempotency key ${idempotencyKey} has already been used for a different request`);
+        conflic.statusCode = 409;
+        throw conflic;
+    }
+    return {
+        isNew: false,
+        request: existingRequest,
     }
 }
 
@@ -149,12 +156,12 @@ export async function handleExistingChatRequest(request) {
                 id: request.id,
             }
         })
-        if(!latestrequest){
+        if (!latestrequest) {
             throw new Error("there is no request found")
         }
 
         // IF THE request still fails
-        if(latestrequest.status==="FAILED"){
+        if (latestrequest.status === "FAILED") {
             throw new Error("unable to claim failed chat request")
         }
         return await handleExistingChatRequest(latestrequest)
